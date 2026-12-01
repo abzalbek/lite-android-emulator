@@ -37,12 +37,28 @@ Details and raw numbers: [`results/SUMMARY.md`](results/SUMMARY.md).
 All AVD settings live in [`config/avd-overrides.ini`](config/avd-overrides.ini) and are re-applied on top of whatever
 `avdmanager` generates.
 
+## Project status — read this first
+
+This is an early, working-but-young project. Before you clone:
+
+| | Status |
+|---|---|
+| **Platform** | **macOS on Apple Silicon only.** Linux, Windows and Intel Macs are **not supported** yet: the scripts download the `mac_arm64` cmdline-tools, default to the macOS SDK path, use the arm64 image, and `bench.sh` uses macOS-only tools (`footprint`, `qemu-system-aarch64`). |
+| **Tested on** | One machine: Apple M5, 16 GB, macOS 26, emulator 37.3.10, with Android Studio already installed. A fully fresh machine has **not** been tested yet. |
+| **Starting the emulator** | No `start.sh` yet: copy the launch command from [Quick start](#quick-start). One-command start/stop and a golden snapshot are on the [roadmap](#roadmap). |
+| **Test types** | Espresso, Compose UI tests, and UiAutomator **inside your app**. Not tests that drive the Settings app, notification shade or launcher. See [Things to know about the ATD image](#things-to-know-about-the-atd-image). |
+| **License** | None yet: the code is viewable but not licensed for reuse. |
+
 ## Requirements
 
 - macOS on Apple Silicon (uses Hypervisor.framework; check with `emulator -accel-check`)
-- Android SDK at `~/Library/Android/sdk` (or set `ANDROID_HOME`), with SDK licenses already accepted (e.g. via Android Studio)
-- Java 17+ (for `avdmanager`)
-- ~1 GB free disk for the image + AVD
+- An Android SDK at `~/Library/Android/sdk` (or set `ANDROID_HOME`). Easiest: install Android Studio once.
+- **SDK licenses.** `scripts/setup.sh` never accepts licenses on your behalf. With Android Studio installed they're
+  already accepted. With cmdline-tools 23+, `sdkmanager --licenses` reports it's "no longer needed" and license
+  handling moved into the new `android` CLI. How that behaves on a machine that has never accepted the licenses
+  hasn't been verified yet. If `setup.sh` stops at a license prompt, read and accept it yourself, then re-run the script.
+- Java 17+ (for `avdmanager`; check with `java -version`)
+- ~1 GB of free disk space and ~1 GB of downloads (emulator, platform-tools, ATD image)
 
 ## Quick start
 
@@ -163,6 +179,9 @@ can't poison the next.
 - [ ] Sample app with Espresso, UiAutomator and Compose tests
 - [ ] Benchmark & tune (`host` vs `swiftshader_indirect`, 2 vs 4 cores, 1.5 vs 2 GB RAM)
 - [ ] Stability soak: 20 consecutive suite runs
+- [ ] Verify the setup from a fresh clone on a clean machine
+- [ ] Linux support (KVM) for CI runners
+- [ ] Choose a license
 
 Full plan: [`PLAN.md`](PLAN.md).
 
