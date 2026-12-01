@@ -1,0 +1,12 @@
+label:              baseline-cold-emu37
+avd:                Medium_Phone_API_36.1
+flags:              -read-only -no-snapshot-load
+date:               2026-12-01 17:24:22
+boot_seconds:       22.3
+host_rss_mb:        4194
+host_footprint:     3179 MB
+idle_cpu_percent:   79.6   (100 = one full core, avg over 30s after 30s settle)
+guest_used_ram:     1,483,575K
+guest_processes:    349
+guest_packages:     256
+avd_disk:           4.1G

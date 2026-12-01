@@ -1,0 +1,13 @@
+# Raw emulator logs (large, contain local paths)
+results/*.emulator.log
+
+# macOS
+.DS_Store
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/

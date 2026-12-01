@@ -1,0 +1,12 @@
+label:              baseline-cold
+avd:                Medium_Phone_API_36.1
+flags:              -read-only -no-snapshot-load
+date:               2026-12-01 17:18:26
+boot_seconds:       14.6
+host_rss_mb:        3791
+host_footprint:     [41857]: 64-bit
+idle_cpu_percent:   97.2   (100 = one full core, avg over 30s after 30s settle)
+guest_used_ram:     1,525,359K
+guest_processes:    341
+guest_packages:     256
+avd_disk:           ?

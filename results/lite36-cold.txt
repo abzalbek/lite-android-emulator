@@ -1,0 +1,12 @@
+label:              lite36-cold
+avd:                lite36
+flags:              -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot-load -no-snapshot-save -camera-back none -camera-front none -netfast -no-metrics
+date:               2026-12-01 17:21:30
+boot_seconds:       20.3
+host_rss_mb:        3027
+host_footprint:     1793 MB
+idle_cpu_percent:   7.7   (100 = one full core, avg over 30s after 30s settle)
+guest_used_ram:     962,687K
+guest_processes:    326
+guest_packages:     130
+avd_disk:           583M
